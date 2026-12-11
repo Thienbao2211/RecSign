@@ -7,7 +7,7 @@ import streamlit as st
 
 from detector import IMAGE_EXTS, VIDEO_EXTS, TrafficSignDetector, to_h264
 
-st.set_page_config(page_title="Nhận diện biển báo giao thông", page_icon="🚦", layout="wide")
+st.set_page_config(page_title="RecSign", layout="wide")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -27,7 +27,7 @@ def load_detector(yolo_p, cnn_p):
 
 
 # ----------------------------- Main -----------------------------
-st.title("🚦 Nhận diện biển báo giao thông Việt Nam")
+st.title("RecSign")
 st.caption("YOLOv8 + CNN (MobileNetV2) — tải lên hình ảnh hoặc video để nhận diện.")
 
 if not os.path.exists(yolo_path):
