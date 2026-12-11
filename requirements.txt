@@ -1,0 +1,7 @@
+streamlit>=1.40
+ultralytics>=8.3
+opencv-python-headless
+numpy
+imageio-ffmpeg
+# CNN crop (Keras 3) - dùng bản CPU cho gọn; phiên bản nên khớp với Kaggle lúc huấn luyện
+tensorflow-cpu>=2.16
