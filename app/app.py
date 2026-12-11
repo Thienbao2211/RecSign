@@ -12,7 +12,7 @@ st.set_page_config(page_title="Nhận diện biển báo giao thông", page_icon
 BASE = os.path.dirname(os.path.abspath(__file__))
 
 # ----------------------------- Sidebar -----------------------------
-# st.sidebar.header("⚙️ Cấu hình")
+# st.sidebar.header("Cấu hình")
 yolo_path = st.sidebar.text_input("Model YOLO (.pt)", os.path.join(BASE, "models", "yolo_traffic_signs_best.pt"))
 cnn_path = st.sidebar.text_input("Model CNN crop (.keras) - tùy chọn", os.path.join(BASE, "models", "cnn_crop_classifier.keras"))
 conf_th = st.sidebar.slider("Ngưỡng tin cậy (CONF_THRESHOLD)", 0.05, 0.95, 0.25, 0.05)
@@ -47,7 +47,7 @@ uploaded = st.file_uploader(
 )
 
 if uploaded is None:
-    st.info("👆 Hãy tải lên một hình ảnh hoặc video để bắt đầu.")
+    st.info("Hãy tải lên một hình ảnh hoặc video để bắt đầu.")
     st.stop()
 
 ext = os.path.splitext(uploaded.name)[1].lower()
@@ -112,7 +112,7 @@ elif ext in VIDEO_EXTS:
     col1, col2 = st.columns([3, 2])
     with col1:
         st.video(video_bytes)
-        st.download_button("⬇️ Tải video kết quả", video_bytes,
+        st.download_button("Tải video kết quả", video_bytes,
                            file_name="output_traffic_signs.mp4", mime="video/mp4")
         if best_frame is not None:
             st.image(cv2.cvtColor(best_frame, cv2.COLOR_BGR2RGB),
